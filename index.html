@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A timed reading study">
+  <title>Reading Time Study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Reading Time Study</h1>
+      <p class="intro">You will read five short passages, one at a time. Read at your usual pace. The timer starts when each passage appears and stops when you click <strong>Finish reading</strong>.</p>
+    </header>
+
+    <section id="setup" class="card" aria-labelledby="setup-title">
+      <h2 id="setup-title">Before you begin</h2>
+      <p>Your answers and reading times will be saved together when you finish. Please do not enter your name or other identifying information.</p>
+      <form id="participant-form">
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" min="1" max="120" required>
+
+        <label for="native-language">Native language</label>
+        <input id="native-language" name="native_language" type="text" maxlength="100" autocomplete="off" required>
+
+        <fieldset>
+          <legend>Do you have dyslexia?</legend>
+          <label class="choice"><input type="radio" name="dyslexia" value="Yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="dyslexia" value="No"> No</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Are you wearing corrective lenses while completing the study?</legend>
+          <label class="choice"><input type="radio" name="corrective_lenses" value="Yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="corrective_lenses" value="No"> No</label>
+        </fieldset>
+
+        <label class="consent choice">
+          <input id="consent" type="checkbox" required>
+          I have read the study information and agree to take part.
+        </label>
+        <p class="small">Participation should be voluntary. Obtain any required school, ethics, and parent/guardian approvals before collecting data, especially from participants under 18.</p>
+        <button type="submit" class="primary">Begin study</button>
+      </form>
+    </section>
+
+    <section id="reading" class="card" hidden aria-live="polite">
+      <p id="progress" class="progress"></p>
+      <h2 id="passage-heading"></h2>
+      <p id="passage-text" class="passage" hidden></p>
+      <button id="start-passage" class="primary" type="button">Start passage</button>
+      <button id="finish-passage" class="primary" type="button" hidden>Finish reading</button>
+    </section>
+
+    <section id="saving" class="card" hidden role="status">
+      <h2>Saving your results…</h2>
+      <p>Please keep this page open until your results have been saved.</p>
+    </section>
+
+    <section id="complete" class="card" hidden role="status">
+      <h2>Thank you</h2>
+      <p id="completion-message">Your results have been saved.</p>
+      <button id="retry-save" class="primary" type="button" hidden>Retry saving</button>
+    </section>
+
+    <p id="configuration-warning" class="warning" hidden>Study data storage has not been configured. Please contact the study organizer.</p>
+  </main>
+</body>
+</html>
